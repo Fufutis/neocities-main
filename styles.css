@@ -18,6 +18,17 @@
     
 }
 
+body, body * {
+  user-select: none;
+  -webkit-user-select: none; /* for Safari */
+  -moz-user-select: none;    /* for Firefox */
+  -ms-user-select: none;     /* for old Edge/IE */
+}
+
+.allow-select {
+  user-select: text; /* add this class for things u want to be selectable */
+}
+
 body {
     font-family: "SBLiquidW01-Solid", sans-serif;
     color: var(--font-color);
@@ -32,21 +43,21 @@ body {
 .main-page {
     width: 90%;                /* take 90% of screen width on small devices */
     max-width: 600px;          /* don’t get too wide on large screens */
-    min-height: 80vh;          /* dynamic height = 80% of viewport height */
+    min-height: 60vh;          /* dynamic height = 80% of viewport height */
     background-color: var(--dark-blue2); /* light background */
     opacity: 0.94;
     padding: 40px 20px 20px 20px; /* top padding for tab, spacing inside */
     border: 3px solid var(--light-blue);       /* optional: rounded edges */
     position: absolute;
-    top: 40px;
-    left: 600px;
-    z-index: 10;
+    top: 30px;
+    left: 500px;
+    z-index: 2;
 }
 /* Make it adjust for desktops */
 @media (min-width: 768px) {
   .main-page {
     width: 35%;              /* narrower on large screens */
-    min-height: 100vh;       /* full screen height */
+    min-height: 80vh;       /* full screen height */
   }
 }
 
@@ -76,16 +87,9 @@ body {
     padding: 40px 20px 20px 20px; /* top padding for tab, spacing inside */
     border: 3px solid var(--light-blue);       /* optional: rounded edges */
     position: absolute;
-    top: 250px;
+    top: 215px;
     left: 25px;
-    z-index: 10;
-}
-/* Make it adjust for desktops */
-@media (min-width: 768px) {
-  .main-page {
-    width: 35%;              /* narrower on large screens */
-    min-height: 100vh;       /* full screen height */
-  }
+    z-index: 1;
 }
 /*TIMER STYLES */
 #bday-message {
@@ -129,10 +133,22 @@ body {
   padding: 40px 20px 20px 20px;
   border: 3px solid var(--light-blue);
   position: absolute;
-  top: 25px;            /* adjust position */
+  top: 25px;            /* adjust position of all*/
   left: 25px;
-  z-index: 10;
+  z-index: 1;
   box-sizing: border-box;
+}
+#time-lt{
+  top: 440px;            /* adjust position of lithuania*/
+  left: 25px;
+}
+#time-cy{
+  top:10px;
+  left: 25px;
+}
+#time-nordic{
+  top: 343px;            /* adjust position of lithuania*/
+  left: 805px;
 }
 
 .clock {
@@ -147,10 +163,7 @@ body {
   font-size: clamp(1rem, 1.2vw + 0.4rem, 1.25rem);
   color: var(--font-dark-color);
 }
-/* initial positions so they don't overlap (you can drag anyway) */
-#card-lt     { position:absolute; top: 550px; left:  40px; }
-#card-cy     { position:absolute; top: 550px; left: 600px; }
-#card-nordic { position:absolute; top: 860px; left:  40px; }
+
 
 /* two columns inside the combined tab */
 .time-grid {
@@ -160,8 +173,74 @@ body {
   align-items: start;
 }
 
-/* stack on small screens */
-@media (max-width: 600px){
-  #card-lt, #card-cy, #card-nordic { left: 40px; right: 40px; width: auto; }
-  .time-grid { grid-template-columns: 1fr; }
+.is-hidden { display: none; }
+
+.start{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 10%;
+  width: 20%;
+  font: bolder;
+  font-size: larger;
+}
+
+
+.no-overlay {
+  position: fixed;
+  inset: 0;
+  background: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+   z-index: 999999; /* ALWAYS on top of everything */
+
+}
+
+.no-overlay-content {
+  color: white;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 800;
+  z-index: 999999; /* ALWAYS on top of everything */
+
+}
+.is-hidden { display: none; }
+.random-img {
+  position: absolute;
+  width: 140px;    /* you can change this */
+  height: auto;
+  pointer-events: none; /* so they don't block dragging/clicking */
+}
+.trail-star {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(1);
+  animation: star-fade 0.5s linear forwards;
+  z-index: 999999; /* ALWAYS on top of everything */
+
+}
+.trail-sparkle {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background-color: #00ff00;
+  transform: translate(-50%, -50%) rotate(45deg);
+  pointer-events: none;
+  animation: sparkle-fade 0.5s ease-out forwards;
+  z-index: 999999; /* ALWAYS on top of everything */
+
+}
+
+@keyframes sparkle-fade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(45deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(45deg) scale(0);
+  }
 }

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head> <!-- This is like the settings so not much will change (everything inside the head)-->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Web Page</title> <!-- the title of the google tab -->
+
+    <link rel="stylesheet" href="styles.css"> <!-- Connected files -->
+    <script src="drag-logic.js" defer></script> <!-- Connected files -->
+    <script src="timer.js" defer></script> <!-- Connected files -->
+    <script src="countrytime.js" defer></script> <!-- Connected files -->
+    <script src="hidebtn.js" defer></script> <!-- Connected files -->
+    <script src="mouseeffects.js" defer></script>
+</head>
+
+<body> <!-- here is what you see -->
+  <div class="main-page" id="mainPage"> <!-- div means nothing its sectioning and you can apply settings to those sections -->
+
+    <div class="tab" id="tab">Fotxnx OS</div> <!-- The title of a tab inside the page -->
+        
+    <!--<video width="100px" height="250px" autoplay loop>  the next 3 lines is the size of a looped video
+      <source src="seal-wave-loopedborderless.mp4">  i broke the video one last moment oops 
+    </video>-->
+    <img src="seal-wave-loopedborderless.gif" width="99.2%" height="150px" alt="Seal wave">
+        <!-- you can change the gif above to any other image if u have vid u can convert this to .gif-->
+
+    <p> Hopefully when you see this, its your birthday without me accidentally leaking it 
+      but anyways HAPPY BIRTHDAY!!</p>
+    <a href="imgs.html">
+      <img width="27%" height="100px" src="meflie.jpg" alt="Image">
+    </a>
+    <p> but yeah this is one of my pressents since i dont know how to do anything physical you will get that shit in digital :glasses emoji:</p>
+      <button id="toggle-lt-btn" aria-controls="time-lt" aria-expanded="true">
+        Show Lithuania
+      </button>
+      <button id="toggle-cy-btn" aria-controls="time-cy" aria-expanded="true">
+        Show Cypurs
+      </button>
+      <button id="toggle-nordic-btn" aria-controls="time-nordic" aria-expanded="true">
+        Show Nordic
+      </button>
+      <button id="toggle-countdown" aria-controls="countdown" aria-expanded="true">
+        Hide Countdown
+      </button>
+      
+        
+    </div>
+  <div class="countdown" id="countdown">
+
+    <div class="tab" id="tab1">COUNTDOWN</div>
+    <h2 id="bday-message"></h2>
+    <div class="unit-title">22nd Birthday</div>
+    <div id="bday-timer" class="timer">
+      
+      <div class="unit"><span id="days">0</span><small>d</small></div>
+      <div class="unit"><span id="hours">00</span><small>h</small></div>
+      <div class="unit"><span id="mins">00</span><small>m</small></div>
+      <div class="unit"><span id="secs">00</span><small>s</small></div>
+
+    </div>
+  </div>
+    <!-- LITHUANIA -->
+  <div class="time-card is-hidden" class="time-card" id="time-lt">
+    <div class="tab" id="tablt">Time — Lithuania</div>
+    <div class="unit-title">Lithuania</div>
+    <div id="lt-time" class="clock">--:--:--</div>
+    <div id="lt-date" class="date">—</div>
+  </div>
+
+<!-- CYPRUS -->
+  <div class="time-card is-hidden" class="time-card" id="time-cy">
+    <div class="tab" id="tabcy">Time — Cyprus</div>
+    <div class="unit-title">Cyprus</div>
+    <div id="cy-time" class="clock">--:--:--</div>
+    <div id="cy-date" class="date">—</div>
+  </div>
+
+<!-- FINLAND + SWEDEN (one tab, two columns) -->
+  <div class="time-card is-hidden" class="time-card" id="time-nordic">
+    <div class="tab" id="tabnordic">Time — Finland & Sweden</div>
+
+    <div class="time-grid">
+      <div class="col">
+        <div class="unit-title">Finland</div>
+        <div id="fi-time" class="clock">--:--:--</div>
+        <div id="fi-date" class="date">—</div>
+      </div>
+      <div class="col">
+        <div class="unit-title">Sweden</div>
+        <div id="se-time" class="clock">--:--:--</div>
+        <div id="se-date" class="date">—</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+<div id="no-overlay" class="no-overlay is-hidden">
+        <div class="no-overlay-content">NO</div>
+      </div>
+
+        <audio id="error-sound" src="error.mp3" preload="auto"></audio>
+
+</html>
